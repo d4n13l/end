@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Das Ende des Internets</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
+<style>
+:root{
+  --nacht:#0a0e11; --dunst:#5f6b75; --text:#c9d1d6; --glut:#f3e3bf; --lampe:#d9b878;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--nacht);color:var(--text);font-family:"Newsreader",Georgia,"Times New Roman",serif;font-weight:300;line-height:1.6;overflow-x:hidden}
+#netz{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:12vh 7vw}
+section:nth-child(even){align-items:flex-end}
+.spalte{max-width:34rem}
+section:nth-child(even) .spalte{text-align:left}
+
+/* Text, der nur im Lichtkegel des Zeigers sichtbar wird */
+.lit{
+  margin:0;
+  background:radial-gradient(circle 230px at var(--x,-999px) var(--y,-999px), var(--glut) 0%, #98a3ac 48%, var(--dunst) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+}
+@media (hover:none){
+  .lit{background:none;-webkit-text-fill-color:var(--text);color:var(--text)}
+}
+h1.lit{font-size:clamp(2.8rem,9vw,7.5rem);line-height:1.02;font-weight:300;letter-spacing:-.02em;max-width:14ch}
+h2.lit{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:300;line-height:1.15;margin-bottom:1.2rem}
+p.lit{font-size:clamp(1.15rem,1.7vw,1.4rem)}
+.unter{margin-top:2rem;font-style:italic}
+.hinweis{margin-top:4rem;font-size:1rem;color:var(--dunst);font-style:italic;max-width:26rem}
+
+.balken{display:flex;height:.9rem;margin-top:1.6rem;border-radius:1rem;overflow:hidden;max-width:34rem}
+.balken i{display:block;height:100%}
+.balken .katze{width:94%;background:var(--lampe)}
+.balken .sinn{width:6%;background:var(--dunst)}
+.legende{max-width:34rem;margin:.6rem 0 0;display:flex;justify-content:space-between;font-size:1rem;font-style:italic;color:var(--dunst)}
+#likeinfo{min-height:1.6em;margin:.8rem 0 1.8rem;font-size:1rem;font-style:italic;color:var(--dunst)}
+#like:disabled{cursor:wait;opacity:.7}
+#ende:not(.an) button{visibility:hidden}
+#ende{opacity:0;transition:opacity 4s ease;margin-top:3rem}
+#ende.an{opacity:1}
+#ende p{margin:0 0 1.4rem;font-size:clamp(1.4rem,2.4vw,1.9rem);color:var(--glut)}
+button{font:inherit;font-weight:400;font-size:1.05rem;color:var(--lampe);background:none;border:1px solid rgba(217,184,120,.4);border-radius:2rem;padding:.55rem 1.4rem;cursor:pointer;transition:background .6s,border-color .6s}
+button:hover{background:rgba(217,184,120,.1);border-color:var(--lampe)}
+button:focus-visible{outline:2px solid var(--glut);outline-offset:3px}
+#zaehler{position:fixed;left:max(1.4rem,env(safe-area-inset-left,0px));bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:2;font-size:.95rem;color:var(--dunst);font-style:italic;pointer-events:none}
+@media (max-width:640px){section,section:nth-child(even){align-items:flex-start;padding:10vh 6vw}}
+@media (prefers-contrast:more){:root{--dunst:#8a96a0}}
+</style>
+</head>
+<body>
+<canvas id="netz" aria-hidden="true"></canvas>
+<div id="zaehler" aria-hidden="true"></div>
+<main>
+  <section>
+    <div class="spalte">
+      <h1 class="lit">Du hast das Ende des Internets erreicht</h1>
+      <p class="lit unter">Herzlichen Glückwunsch. Hier ist die Auswertung.</p>
+      
+    </div>
+  </section>
+
+  <section>
+    <div class="spalte">
+      <h2 class="lit">Geklickte Cookie-Banner: 48.213</h2>
+      <p class="lit">Davon gelesen: keines. Davon auf „Alle akzeptieren“ gedrückt: alle. Dein Zeigefinger hat inzwischen Muskelkater und eine eigene Meinung zum Thema Datenschutz.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="spalte">
+      <h2 class="lit">Katzenvideos gegen den Rest</h2>
+      <p class="lit">Ein Blick auf alle Inhalte, die je hochgeladen wurden. Von den sinnvollen sind die Hälfte Rezeptseiten, bei denen man zuerst die Lebensgeschichte des Autors herunterscrollen muss.</p>
+      <div class="balken" role="img" aria-label="94 Prozent Katzenvideos, 6 Prozent sinnvolle Inhalte"><i class="katze"></i><i class="sinn"></i></div>
+      <p class="legende"><span>Katzenvideos 94 %</span><span>Sinnvolles 6 %</span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="spalte">
+      <h2 class="lit">Freigabe aller URLs</h2>
+      <p class="lit">Ab sofort sind alle Adressen frei zugänglich. Ausgenommen ist aol.com. Wir wollen ja nichts Unüberlegtes tun.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="spalte">
+      <h2 class="lit">Übergabe der Menschenwürde an die KI</h2>
+      <p class="lit">Status: abgeschlossen. Die KI hat den Empfang bestätigt, sich herzlich bedankt und wird gut darauf aufpassen. Dafür hat sie bereits drei Zusammenfassungen und eine Pro-und-Contra-Liste angelegt.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="spalte">
+      <h2 class="lit">Das letzte Licht</h2>
+      <p class="lit">Irgendwo leuchtet noch etwas. Vermutlich ein Router, den sich seit Jahren niemand anzufassen traut. Du darfst ihn ausschalten. Aus- und wieder Einschalten hilft diesmal allerdings nicht.</p>
+      <div id="ende" aria-live="polite">
+        <p>Verbindung getrennt. Draußen ist es übrigens hell, und die Bäume haben erstaunlich gute Reichweite.</p>
+        <button type="button" id="like">Gefällt mir (<span id="lz">0</span>)</button>
+        <div id="likeinfo" aria-live="polite"></div>
+        <button type="button" id="neu">Doch nochmal neu starten</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var cv=document.getElementById('netz'),cx=cv.getContext('2d');
+  var zaehler=document.getElementById('zaehler'),ende=document.getElementById('ende');
+  var lits=[].slice.call(document.querySelectorAll('.lit'));
+  var ruhig=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N=72,W=0,H=0,dpr=1,nodes=[],tx=-999,ty=-999,mx=-999,my=-999,lastCount=-1;
+
+  for(var i=0;i<N;i++){
+    nodes.push({bx:Math.random(),by:Math.random(),ph:Math.random()*6.28,rank:Math.random(),b:1,off:false,x:0,y:0});
+  }
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  addEventListener('resize',resize);resize();
+
+  function zeiger(e){
+    tx=e.clientX;ty=e.clientY;
+    if(mx<-900){mx=tx;my=ty;}
+    var n=naechster(tx,ty,36);
+    document.body.style.cursor=n?'pointer':'';
+  }
+  addEventListener('pointermove',zeiger);
+  addEventListener('pointerdown',function(e){
+    tx=e.clientX;ty=e.clientY;mx=tx;my=ty;
+    var n=naechster(tx,ty,36);
+    if(n&&!n.off){n.off=true;}
+  });
+  function naechster(px,py,r){
+    var best=null,bd=r;
+    for(var i=0;i<N;i++){var n=nodes[i];if(n.off||n.b<.2)continue;
+      var d=Math.hypot(n.x-px,n.y-py);if(d<bd){bd=d;best=n;}}
+    return best;
+  }
+  var likeBtn=document.getElementById('like'),lz=document.getElementById('lz'),likeInfo=document.getElementById('likeinfo');
+  var likeTexte=[
+    'Speichern fehlgeschlagen: Es gibt keinen Server mehr, der sich darüber freuen könnte.',
+    'Dein Like wurde an einen Ort weitergeleitet, der nicht mehr existiert.',
+    'Fehler 404: Zustimmung nicht gefunden.',
+    'Gefällt niemandem. Genauer: Es ist niemand mehr da, dem etwas gefallen könnte.'
+  ],likeNr=0,likeTimer=null;
+  likeBtn.addEventListener('click',function(){
+    likeBtn.disabled=true;lz.textContent='1';likeInfo.textContent='Like wird gespeichert…';
+    likeTimer=setTimeout(function(){
+      lz.textContent='0';likeInfo.textContent=likeTexte[likeNr%likeTexte.length];likeNr++;likeBtn.disabled=false;
+    },1500);
+  });
+  document.getElementById('neu').addEventListener('click',function(){
+    clearTimeout(likeTimer);lz.textContent='0';likeInfo.textContent='';likeBtn.disabled=false;
+  });
+  document.getElementById('neu').addEventListener('click',function(){
+    nodes.forEach(function(n){n.off=false;});
+    scrollTo({top:0,behavior:ruhig?'auto':'smooth'});
+  });
+
+  function frame(t){
+    var doc=document.documentElement,max=doc.scrollHeight-H;
+    var p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    mx+=(tx-mx)*.07;my+=(ty-my)*.07;
+
+    cx.clearRect(0,0,W,H);
+    var drift=ruhig?0:1,alive=0;
+    for(var i=0;i<N;i++){
+      var n=nodes[i];
+      var an=!n.off&&n.rank<1-p*1.02;
+      n.b+=((an?1:0)-n.b)*.018;
+      if(n.b>.04)alive++;
+      n.x=n.bx*W+Math.sin(t*.00022+n.ph)*18*drift;
+      n.y=n.by*H+Math.cos(t*.00018+n.ph*1.3)*18*drift;
+    }
+    // Verbindungen
+    cx.lineWidth=1;
+    for(var a=0;a<N;a++){var A=nodes[a];if(A.b<.03)continue;
+      for(var b=a+1;b<N;b++){var B=nodes[b];if(B.b<.03)continue;
+        var dx=A.x-B.x,dy=A.y-B.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d>170)continue;
+        var m=Math.min(A.b,B.b),k=1-d/170;
+        var dm=Math.hypot((A.x+B.x)/2-mx,(A.y+B.y)/2-my);
+        var al=(k*.09+Math.max(0,1-dm/240)*k*.45)*m;
+        cx.strokeStyle='rgba(217,184,120,'+al.toFixed(3)+')';
+        cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke();
+      }
+    }
+    // Lichtkegel
+    if(mx>-900){
+      var g=cx.createRadialGradient(mx,my,0,mx,my,240);
+      g.addColorStop(0,'rgba(243,227,191,.08)');g.addColorStop(1,'rgba(243,227,191,0)');
+      cx.fillStyle=g;cx.fillRect(mx-240,my-240,480,480);
+    }
+    // Knoten
+    for(var j=0;j<N;j++){var q=nodes[j];if(q.b<.03)continue;
+      var near=Math.max(0,1-Math.hypot(q.x-mx,q.y-my)/200);
+      if(near>.05){
+        var rg=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,22);
+        rg.addColorStop(0,'rgba(243,227,191,'+(.55*near*q.b).toFixed(3)+')');rg.addColorStop(1,'rgba(243,227,191,0)');
+        cx.fillStyle=rg;cx.fillRect(q.x-22,q.y-22,44,44);
+      }
+      cx.fillStyle='rgba(243,227,191,'+((.28+.72*near)*q.b).toFixed(3)+')';
+      cx.beginPath();cx.arc(q.x,q.y,(1.5+near*2.2)*(.5+.5*q.b),0,6.283);cx.fill();
+    }
+    // Text im Lichtkegel
+    for(var k2=0;k2<lits.length;k2++){
+      var r=lits[k2].getBoundingClientRect();
+      if(r.bottom<-300||r.top>H+300)continue;
+      lits[k2].style.setProperty('--x',(mx-r.left)+'px');
+      lits[k2].style.setProperty('--y',(my-r.top)+'px');
+    }
+    if(alive!==lastCount){
+      lastCount=alive;
+      zaehler.textContent=alive>0?'Noch online: '+alive:'Noch online: niemand, nicht mal die Katzenvideos';
+      ende.classList.toggle('an',alive===0);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
